@@ -1,0 +1,20 @@
+RewriteEngine On
+RewriteBase /apotikjoki/
+
+# Redirect to index.php if file doesn't exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Prevent direct access to sensitive files
+<FilesMatch "^(config|includes|controllers|views|database)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Allow access to assets
+<FilesMatch "\.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
