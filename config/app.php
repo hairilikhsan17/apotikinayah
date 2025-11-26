@@ -1,7 +1,7 @@
 <?php
 // Application Configuration
-define('APP_NAME', 'Apotik Joki');
-define('APP_URL', 'http://localhost/apotikjoki');
+define('APP_NAME', '');
+define('APP_URL', 'http://localhost/apotikinayah');
 define('APP_TIMEZONE', 'Asia/Jakarta');
 
 // Paths
