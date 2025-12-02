@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $email = sanitize($_POST['email'] ?? '');
             $password = $_POST['password'] ?? '';
             $role = sanitize($_POST['role'] ?? 'staff');
+            $keterangan = sanitize($_POST['keterangan'] ?? '');
             $is_active = isset($_POST['is_active']) && $_POST['is_active'] == '1' ? 1 : 1;
             
             if (empty($name) || empty($email) || empty($password)) {
@@ -42,11 +43,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $hashedPassword = hashPassword($password);
             
             $id = dbInsert(
-                "INSERT INTO users (name, email, password, role, is_active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, NOW(), NOW())",
-                [$name, $email, $hashedPassword, $role, $is_active]
+                "INSERT INTO users (name, email, password, role, keterangan, is_active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())",
+                [$name, $email, $hashedPassword, $role, $keterangan, $is_active]
             );
             
-            $staff = dbFetchOne("SELECT id, name, email, role, is_active, photo, created_at FROM users WHERE id = ?", [$id]);
+            $staff = dbFetchOne("SELECT id, name, email, role, keterangan, is_active, photo, created_at FROM users WHERE id = ?", [$id]);
             
             echo json_encode([
                 'success' => true,
@@ -61,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $name = sanitize($_POST['name'] ?? '');
             $email = sanitize($_POST['email'] ?? '');
             $role = sanitize($_POST['role'] ?? 'staff');
+            $keterangan = sanitize($_POST['keterangan'] ?? '');
             $is_active = isset($_POST['is_active']) && $_POST['is_active'] == '1' ? 1 : 0;
             
             if (empty($name) || empty($email)) {
@@ -72,12 +74,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 throw new Exception('Email sudah terdaftar.');
             }
             
-            $updateData = [$name, $email, $role, $is_active, $id];
-            $sql = "UPDATE users SET name = ?, email = ?, role = ?, is_active = ?, updated_at = NOW() WHERE id = ?";
+            $updateData = [$name, $email, $role, $keterangan, $is_active, $id];
+            $sql = "UPDATE users SET name = ?, email = ?, role = ?, keterangan = ?, is_active = ?, updated_at = NOW() WHERE id = ?";
             
             dbExecute($sql, $updateData);
             
-            $staff = dbFetchOne("SELECT id, name, email, role, is_active, photo, created_at FROM users WHERE id = ?", [$id]);
+            $staff = dbFetchOne("SELECT id, name, email, role, keterangan, is_active, photo, created_at FROM users WHERE id = ?", [$id]);
             
             echo json_encode([
                 'success' => true,
@@ -135,7 +137,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['action']) && $_GET['action'] === 'edit') {
     header('Content-Type: application/json');
     $id = intval($_GET['id'] ?? 0);
-    $staff = dbFetchOne("SELECT id, name, email, role, is_active, photo, created_at FROM users WHERE id = ?", [$id]);
+    $staff = dbFetchOne("SELECT id, name, email, role, keterangan, is_active, photo, created_at FROM users WHERE id = ?", [$id]);
     echo json_encode($staff);
     exit;
 }
@@ -151,7 +153,7 @@ $totalPages = ceil($total / $perPage);
 
 // Get staff list
 $staffList = dbFetchAll(
-    "SELECT id, name, email, role, is_active, photo, created_at FROM users ORDER BY created_at DESC LIMIT ? OFFSET ?",
+    "SELECT id, name, email, role, keterangan, is_active, photo, created_at FROM users ORDER BY created_at DESC LIMIT ? OFFSET ?",
     [$perPage, $offset]
 );
 

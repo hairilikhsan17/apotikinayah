@@ -18,6 +18,7 @@
                         <th>Email</th>
                         <th class="text-center">Role</th>
                         <th class="text-center">Status Aktif</th>
+                        <th>Keterangan</th>
                         <th class="text-center" style="width: 200px;">Aksi</th>
                     </tr>
                 </thead>
@@ -51,6 +52,7 @@
                                         <span class="badge bg-secondary">Non-Aktif</span>
                                     <?php endif; ?>
                                 </td>
+                                <td><?= e($s['keterangan'] ?? '-') ?></td>
                                 <td class="text-center">
                                     <div class="d-flex gap-2 justify-content-center">
                                         <button type="button" class="btn btn-sm btn-warning" onclick="editStaff(<?= $s['id'] ?>)" title="Edit">
@@ -122,6 +124,10 @@
                             <option value="owner">Owner</option>
                         </select>
                     </div>
+                    <div class="mb-3">
+                        <label class="form-label">Keterangan</label>
+                        <textarea class="form-control" name="keterangan" rows="3"></textarea>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
@@ -161,6 +167,10 @@
                         </select>
                     </div>
                     <div class="mb-3">
+                        <label class="form-label">Keterangan</label>
+                        <textarea class="form-control" name="keterangan" id="edit_keterangan" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
                         <label class="form-label">Status Aktif <span class="text-danger">*</span></label>
                         <select class="form-control" name="is_active" id="edit_is_active" required>
                             <option value="1">Aktif</option>
@@ -186,6 +196,7 @@ function editStaff(id) {
             document.getElementById('edit_name').value = data.name;
             document.getElementById('edit_email').value = data.email;
             document.getElementById('edit_role').value = data.role;
+            document.getElementById('edit_keterangan').value = data.keterangan || '';
             document.getElementById('edit_is_active').value = data.is_active ? '1' : '0';
             new bootstrap.Modal(document.getElementById('editStaffModal')).show();
         });
